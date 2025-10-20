@@ -272,7 +272,7 @@ class ConfigManager(object):
     def _resolve_config_path(self, *path):
         path = resolve_config_path(*path)
         if len(path) == 1:
-            return (self.default_section,) + path
+            return path + (self.default_section,)
         return path
 
     def add(self, item):
