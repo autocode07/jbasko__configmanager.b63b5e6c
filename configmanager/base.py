@@ -70,9 +70,6 @@ class ConfigItem(object):
             self.value = value
             self.attr_name = '_{}'.format(self.name)
 
-        def __set__(self, instance, value):
-            setattr(instance, self.attr_name, value)
-
         def __get__(self, instance, owner):
             return getattr(instance, self.attr_name, self.default)
 
@@ -144,15 +141,6 @@ class ConfigItem(object):
         if self.default is not not_set:
             return self.default
         raise ConfigValueNotSet('{} has no value or default value set'.format(self.name))
-
-    @value.setter
-    def value(self, value):
-        self._value = self._parse_str_value(value)
-        if not issubclass(self.type, six.string_types):
-            if isinstance(value, six.string_types):
-                self.raw_str_value = value
-            else:
-                self.raw_str_value = not_set
 
     @property
     def has_value(self):
