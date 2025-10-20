@@ -1,7 +1,7 @@
 from .exceptions import UnsupportedOperation, UnknownConfigItem
 
 
-class PathProxy(object):
+class PathProxy():
     def __init__(self, config, path=None):
         self._config_ = config
         self._path_ = tuple(path) if path else ()
