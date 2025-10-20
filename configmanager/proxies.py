@@ -21,14 +21,6 @@ class PathProxy(object):
     def _set_proxy_(self, path, raw, value):
         raise UnsupportedOperation(path)
 
-    def _get_raw_(self, path):
-        if path in self._config_._configs:
-            return self._config_._configs[path]
-        elif path in self._config_._prefixes:
-            return self.__class__(self._config_, path)
-        else:
-            raise AttributeError(path[-1])
-
     def _get_(self, path):
         raw = self._get_raw_(path)
         if isinstance(raw, self.__class__):
