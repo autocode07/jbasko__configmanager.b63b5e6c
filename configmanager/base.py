@@ -254,16 +254,16 @@ class ConfigManager(object):
     config_item_cls = None
 
     def __init__(self, *configs):
-        self.config_item_cls = self.config_item_cls or ConfigItem
-        self._configs = collections.OrderedDict()
-        self._prefixes = collections.OrderedDict()  # Ordered set basically
+        self.v = ConfigValueProxy(self)
 
         self.t = ConfigItemProxy(self)
-        self.v = ConfigValueProxy(self)
+        self._prefixes = collections.OrderedDict()  # Ordered set basically
+        self.config_item_cls = self.config_item_cls or ConfigItem
         self.s = ConfigSectionProxy(self)
 
         for config in configs:
             self.add(config)
+        self._configs = collections.OrderedDict()
 
     @property
     def default_section(self):
