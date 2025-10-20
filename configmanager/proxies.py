@@ -58,7 +58,10 @@ class PathProxy(object):
         raise NotImplementedError()
 
     def __eq__(self, other):
-        return isinstance(other, self.__class__) and (self._path_ == other._path_) and (self._config_ is other._config_)
+        """TODO: Implement this function"""
+        if not isinstance(other, PathProxy):
+            return False
+        return self._config_ is other._config_ and self._path_ == other._path_
 
     def items(self):
         return ((k, self[k]) for k in self)
