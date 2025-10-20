@@ -105,8 +105,13 @@ class ConfigSectionProxy(PathProxy):
         return self._config_.has(*self._prepend_path_(*path))
 
     def __iter__(self):
+        # Yield prefixes first (sub-sections)
         for prefix in self._config_.find_prefixes(*self._path_):
             yield prefix
+    
+        # Then yield item paths
+        for item in self._config_.find_items(*self._path_):
+            yield item.path
 
     def __getitem__(self, prefix):
         return self._get_(prefix)
