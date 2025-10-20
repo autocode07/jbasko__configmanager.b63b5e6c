@@ -19,6 +19,7 @@ class PathProxy(object):
         return raw
 
     def _set_proxy_(self, path, raw, value):
+        """TODO: Implement this function"""
         raise UnsupportedOperation(path)
 
     def _get_raw_(self, path):
