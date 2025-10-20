@@ -262,9 +262,6 @@ class ConfigManager(object):
         self.v = ConfigValueProxy(self)
         self.s = ConfigSectionProxy(self)
 
-        for config in configs:
-            self.add(config)
-
     @property
     def default_section(self):
         return self.config_item_cls.DEFAULT_SECTION
