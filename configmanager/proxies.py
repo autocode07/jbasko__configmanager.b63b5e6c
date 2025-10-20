@@ -79,7 +79,7 @@ class ConfigItemProxy(PathProxy):
 
 class ConfigSectionProxy(PathProxy):
     def _get_config_item_(self, path, raw):
-        raise AttributeError(path[-1])
+        return raw
 
     def _set_config_item_(self, path, raw, value):
         raise AttributeError(path[-1])
